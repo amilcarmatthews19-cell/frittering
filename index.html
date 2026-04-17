@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2D5016">
+  <meta name="description" content="A personalized gift for parents - separate gardening and PA companion apps">
+  <title>Kingdom Family Forge</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%232D5016' width='192' height='192'/><text x='96' y='120' font-size='80' fill='%238FBC8F' text-anchor='middle' font-family='serif' font-weight='bold'>♰</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: #f5f5f0;
+      color: #333;
+      overflow: hidden;
+    }
+    .welcome-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2D5016 0%, #4A7023 100%);
+      color: white;
+      z-index: 1000;
+      animation: fadeIn 0.6s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .welcome-content {
+      text-align: center;
+      padding: 2rem;
+      max-width: 90%;
+    }
+    .welcome-logo {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .welcome-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .welcome-subtitle {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 3rem;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+    }
+    .choice-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-direction: column;
+      width: 100%;
+      max-width: 320px;
+      animation: slideUp 0.8s ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .choice-btn {
+      padding: 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .choice-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .choice-btn:active {
+      transform: translateY(-1px);
+    }
+    .dad-btn {
+      background: linear-gradient(135deg, #4A7023 0%, #6B9D6B 100%);
+      color: white;
+    }
+    .mom-btn {
+      background: linear-gradient(135deg, #9333EA 0%, #C084FC 100%);
+      color: white;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .app-container {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-content">
+      <div class="welcome-logo">🌱</div>
+      <h1 class="welcome-title">Kingdom Family Forge</h1>
+      <p class="welcome-subtitle">A gift made with love</p>
+      <div class="choice-buttons">
+        <button class="choice-btn dad-btn" onclick="selectApp('dad')">
+          🌿 Dad's Garden
+        </button>
+        <button class="choice-btn mom-btn" onclick="selectApp('mom')">
+          ✨ Mom's Studio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container hidden" id="appContainer">
+    <!-- App content loaded here -->
+  </div>
+
+  <script>
+    // Placeholder function while module loads
+    window.selectApp = function(appType) {
+      console.log('Module loading, please wait...');
+    };
+    
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(err => {
+        console.log('SW registration failed:', err);
+      });
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
